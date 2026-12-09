@@ -1,5 +1,5 @@
 node_modules/
 artifacts/
-index.mjs
-engines/
-licenses/
+/index.mjs
+/engines/
+/licenses/
