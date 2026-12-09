@@ -1,6 +1,7 @@
 import process from "node:process";
 import { realpathSync } from "node:fs";
-import readline from "node:readline";
+import { createPlugin } from "@tunnelde/plugin-sdk/tunnelde-plugin.mjs";
+import { readSettings } from "./settings.mjs";
 import { fileURLToPath } from "node:url";
 import { languages } from "./languages.mjs";
 import { formatSource } from "./format.mjs";
@@ -51,10 +52,10 @@ export function renderView(locale = "en") {
   };
 }
 
-export async function runCommand(command, input = {}) {
+export async function runCommand(command, input = {}, settings = {}) {
   if (command !== "format") throw new Error("Unknown command");
   try {
-    return { text: await formatSource(input) };
+    return { text: await formatSource(input, settings) };
   } catch (error) {
     const zh = String(input._locale ?? "").startsWith("zh");
     return {
@@ -66,62 +67,28 @@ export async function runCommand(command, input = {}) {
 }
 
 function start() {
-  const write = (payload) =>
-    process.stdout.write(JSON.stringify(payload) + "\n");
-  const lines = readline.createInterface({ input: process.stdin });
-  // Serialize requests because WASM formatter instances hold mutable configuration.
+  let supportsSettings = false;
   let queue = Promise.resolve();
-  lines.on("line", (line) => {
-    queue = queue.then(async () => {
-      if (!line.trim()) return;
-      let message;
-      try {
-        message = JSON.parse(line);
-      } catch {
-        write({
-          jsonrpc: "2.0",
-          id: null,
-          error: { code: -32700, message: "Invalid JSON" },
-        });
-        return;
-      }
-      if (!message || typeof message !== "object" || Array.isArray(message)) {
-        write({
-          jsonrpc: "2.0",
-          id: null,
-          error: { code: -32600, message: "Invalid request" },
-        });
-        return;
-      }
-      const { id, method, params = {} } = message;
-      if (id === undefined) return;
-      try {
-        let result;
-        if (method === "initialize") result = { ok: true };
-        else if (method === "view.render" && params.view === "main")
-          result = renderView(params.locale);
-        else if (method === "command.run")
-          result = await runCommand(params.command, params.input ?? {});
-        else if (method === "shutdown") {
-          write({ jsonrpc: "2.0", id, result: null });
-          process.exit(0);
-        } else {
-          write({
-            jsonrpc: "2.0",
-            id,
-            error: { code: -32601, message: "Unknown method" },
-          });
-          return;
-        }
-        write({ jsonrpc: "2.0", id, result });
-      } catch (error) {
-        write({
-          jsonrpc: "2.0",
-          id,
-          error: { code: -32602, message: String(error.message || error) },
-        });
-      }
-    });
+  createPlugin({
+    async initialize(_params, host) {
+      const api = await host.describe();
+      supportsSettings = api.methods.some(
+        (method) => method.name === "configuration.snapshot",
+      );
+      return { ok: true };
+    },
+    render(view, locale) {
+      if (view !== "main") throw new Error("Unknown view");
+      return renderView(locale);
+    },
+    run(command, input, host) {
+      const next = queue.then(async () => {
+        const settings = supportsSettings ? await readSettings(host) : {};
+        return runCommand(command, input, settings);
+      });
+      queue = next.catch(() => {});
+      return next;
+    },
   });
 }
 

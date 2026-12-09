@@ -124,3 +124,63 @@ test("rejects unsupported extensions and oversized documents", async () => {
   }
   await assert.rejects(runCommand("unknown", {}), /Unknown command/);
 });
+
+test("applies saved web style and indentation settings", async () => {
+  const result = await runCommand(
+    "format",
+    {
+      source: 'const hello=(name)=>{return {message:"hi "+name};}',
+      document: { name: "x.ts" },
+      indent: "2",
+    },
+    {
+      semi: false,
+      singleQuote: true,
+      arrowParens: "avoid",
+      bracketSpacing: false,
+      indentation: "spaces",
+      tabWidth: 4,
+    },
+  );
+  assert.equal(
+    result.text,
+    "const hello = name => {\n    return {message: 'hi ' + name}\n}\n",
+  );
+  const tabs = await runCommand(
+    "format",
+    { source: "function f(){return 1}", document: { name: "x.js" } },
+    { indentation: "tabs" },
+  );
+  assert.match(tabs.text, /\n\treturn/);
+});
+
+test("applies print width to web, Lua and Python engines", async () => {
+  for (const [name, source] of [
+    [
+      "x.js",
+      'const example = ["aaaaaaaaaa", "bbbbbbbbbb", "cccccccccc", "dddddddddd"]',
+    ],
+    [
+      "x.lua",
+      'local example = {"aaaaaaaaaa", "bbbbbbbbbb", "cccccccccc", "dddddddddd"}',
+    ],
+    [
+      "x.py",
+      'example = ["aaaaaaaaaa", "bbbbbbbbbb", "cccccccccc", "dddddddddd"]',
+    ],
+  ]) {
+    const narrow = await runCommand(
+      "format",
+      { source, document: { name } },
+      { printWidth: 40, pythonLineWidth: 40 },
+    );
+    const wide = await runCommand(
+      "format",
+      { source, document: { name } },
+      { printWidth: 120, pythonLineWidth: 120 },
+    );
+    assert.equal(narrow.error, undefined, narrow.text);
+    assert.equal(wide.error, undefined, wide.text);
+    assert.notEqual(narrow.text, wide.text, name);
+  }
+});

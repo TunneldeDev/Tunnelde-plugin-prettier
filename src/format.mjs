@@ -13,6 +13,7 @@ import * as glimmer from "prettier/plugins/glimmer";
 import * as angular from "prettier/plugins/angular";
 import * as svelte from "prettier-plugin-svelte/browser";
 import sql from "prettier-plugin-sql";
+import { defaultSettings } from "./settings.mjs";
 import { resolveLanguage } from "./languages.mjs";
 
 const plugins = [
@@ -50,16 +51,23 @@ async function loadEngine(name) {
   return engines.get(name);
 }
 
-export async function formatSource(input) {
+export async function formatSource(input, settings = {}) {
+  const options = { ...defaultSettings, ...settings };
   const source = input.source ?? "";
   if (typeof source !== "string") throw new Error("Source must be text");
   if (Buffer.byteLength(source, "utf8") > 128 * 1024)
     throw new Error("Document exceeds the 128 KiB editor limit");
   const { language, filename } = resolveLanguage(input);
-  const useTabs = input.indent === "tab";
-  const tabWidth = /^[1-8]$/.test(String(input.indent))
-    ? Number(input.indent)
-    : 2;
+  const useTabs =
+    options.indentation === "editor"
+      ? input.indent === "tab"
+      : options.indentation === "tabs";
+  const tabWidth =
+    options.indentation !== "editor"
+      ? options.tabWidth
+      : /^[1-8]$/.test(String(input.indent))
+        ? Number(input.indent)
+        : 2;
   const ending = source.includes("\r\n")
     ? "\r\n"
     : source.includes("\r") && !source.includes("\n")
@@ -74,7 +82,17 @@ export async function formatSource(input) {
       plugins,
       tabWidth,
       useTabs,
-      printWidth: 100,
+      printWidth: options.printWidth,
+      semi: options.semi,
+      singleQuote: options.singleQuote,
+      jsxSingleQuote: options.jsxSingleQuote,
+      bracketSpacing: options.bracketSpacing,
+      bracketSameLine: options.bracketSameLine,
+      trailingComma: options.trailingComma,
+      arrowParens: options.arrowParens,
+      quoteProps: options.quoteProps,
+      proseWrap: options.proseWrap,
+      htmlWhitespaceSensitivity: options.htmlWhitespaceSensitivity,
       endOfLine: "lf",
       embeddedLanguageFormatting: "auto",
     });
@@ -84,7 +102,10 @@ export async function formatSource(input) {
       // Ruff follows Python's four-space indentation. StyLua follows the editor setting.
       engine.setConfig(
         {
-          lineWidth: language.engine === "ruff" ? 88 : 100,
+          lineWidth:
+            language.engine === "ruff"
+              ? options.pythonLineWidth
+              : options.printWidth,
           indentWidth: language.engine === "ruff" ? 4 : tabWidth,
           useTabs: language.engine === "ruff" ? false : useTabs,
           newLineKind: "lf",
@@ -99,7 +120,7 @@ export async function formatSource(input) {
       output = engine.format(
         text,
         filename,
-        `{BasedOnStyle: LLVM, IndentWidth: ${tabWidth}, TabWidth: ${tabWidth}, UseTab: ${useTabs ? "Always" : "Never"}, ColumnLimit: 100}`,
+        `{BasedOnStyle: LLVM, IndentWidth: ${tabWidth}, TabWidth: ${tabWidth}, UseTab: ${useTabs ? "Always" : "Never"}, ColumnLimit: ${options.printWidth}}`,
       );
     } else if (language.engine === "shfmt") {
       output = engine.format(text, filename, {

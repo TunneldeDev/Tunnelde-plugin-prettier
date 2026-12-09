@@ -1,7 +1,7 @@
 {
   "id": "prettier",
   "name": "Prettier - Code Formatter",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "apiVersion": 1,
   "runtime": "node",
   "main": "index.mjs",
@@ -95,5 +95,205 @@
   "tags": [
     "formatting",
     "developer-tools"
-  ]
+  ],
+  "configuration": {
+    "version": 1,
+    "groups": [
+      {
+        "id": "general",
+        "title": "General"
+      },
+      {
+        "id": "web",
+        "title": "JavaScript & Web"
+      },
+      {
+        "id": "python",
+        "title": "Python"
+      }
+    ],
+    "fields": [
+      {
+        "id": "printWidth",
+        "title": "Print width",
+        "group": "general",
+        "schema": {
+          "type": "integer",
+          "minimum": 40,
+          "maximum": 320
+        },
+        "default": 100,
+        "description": "Preferred line width for Prettier, Lua, TOML and C-family code."
+      },
+      {
+        "id": "indentation",
+        "title": "Indentation",
+        "group": "general",
+        "schema": {
+          "type": "string",
+          "maxLength": 6,
+          "enum": [
+            "editor",
+            "spaces",
+            "tabs"
+          ]
+        },
+        "default": "editor",
+        "description": "Use editor indentation, or override it with spaces or tabs. Python and Go follow their language styles."
+      },
+      {
+        "id": "tabWidth",
+        "title": "Tab width",
+        "group": "general",
+        "schema": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "default": 2,
+        "description": "Indentation width when overriding editor indentation."
+      },
+      {
+        "id": "semi",
+        "title": "Semicolons",
+        "group": "web",
+        "schema": {
+          "type": "boolean"
+        },
+        "default": true,
+        "description": "Print semicolons in JavaScript and TypeScript."
+      },
+      {
+        "id": "singleQuote",
+        "title": "Single quotes",
+        "group": "web",
+        "schema": {
+          "type": "boolean"
+        },
+        "default": false,
+        "description": "Prefer single quotes where the language allows them."
+      },
+      {
+        "id": "jsxSingleQuote",
+        "title": "JSX single quotes",
+        "group": "web",
+        "schema": {
+          "type": "boolean"
+        },
+        "default": false,
+        "description": "Prefer single quotes in JSX attributes."
+      },
+      {
+        "id": "bracketSpacing",
+        "title": "Bracket spacing",
+        "group": "web",
+        "schema": {
+          "type": "boolean"
+        },
+        "default": true,
+        "description": "Print spaces inside object literal braces."
+      },
+      {
+        "id": "bracketSameLine",
+        "title": "Bracket on same line",
+        "group": "web",
+        "schema": {
+          "type": "boolean"
+        },
+        "default": false,
+        "description": "Keep the closing bracket of multiline HTML and JSX tags on the same line."
+      },
+      {
+        "id": "trailingComma",
+        "title": "Trailing commas",
+        "group": "web",
+        "schema": {
+          "type": "string",
+          "maxLength": 4,
+          "enum": [
+            "all",
+            "es5",
+            "none"
+          ]
+        },
+        "default": "all",
+        "description": "Print trailing commas where supported by the selected syntax."
+      },
+      {
+        "id": "arrowParens",
+        "title": "Arrow function parentheses",
+        "group": "web",
+        "schema": {
+          "type": "string",
+          "maxLength": 6,
+          "enum": [
+            "always",
+            "avoid"
+          ]
+        },
+        "default": "always",
+        "description": "Include parentheses around a single arrow function parameter."
+      },
+      {
+        "id": "quoteProps",
+        "title": "Quote object properties",
+        "group": "web",
+        "schema": {
+          "type": "string",
+          "maxLength": 10,
+          "enum": [
+            "as-needed",
+            "consistent",
+            "preserve"
+          ]
+        },
+        "default": "as-needed",
+        "description": "Choose when object property names are quoted."
+      },
+      {
+        "id": "proseWrap",
+        "title": "Markdown prose wrapping",
+        "group": "web",
+        "schema": {
+          "type": "string",
+          "maxLength": 8,
+          "enum": [
+            "preserve",
+            "always",
+            "never"
+          ]
+        },
+        "default": "preserve",
+        "description": "Control wrapping of Markdown prose."
+      },
+      {
+        "id": "htmlWhitespaceSensitivity",
+        "title": "HTML whitespace sensitivity",
+        "group": "web",
+        "schema": {
+          "type": "string",
+          "maxLength": 6,
+          "enum": [
+            "css",
+            "strict",
+            "ignore"
+          ]
+        },
+        "default": "css",
+        "description": "Control whitespace sensitivity for HTML and component templates."
+      },
+      {
+        "id": "pythonLineWidth",
+        "title": "Python line width",
+        "group": "python",
+        "schema": {
+          "type": "integer",
+          "minimum": 40,
+          "maximum": 320
+        },
+        "default": 88,
+        "description": "Preferred line width for the bundled Ruff Python formatter."
+      }
+    ]
+  }
 }
