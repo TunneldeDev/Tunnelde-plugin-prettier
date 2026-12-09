@@ -1,0 +1,43 @@
+{
+  "name": "@tunnelde/plugin-prettier",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "repository": "https://github.com/TunneldeDev/Tunnelde-plugin-prettier",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "tunnelde-plugin check",
+    "test": "node --test tests/*.test.mjs",
+    "verify": "npm run build && npm run check && npm test",
+    "package": "tunnelde-plugin package",
+    "publish:release": "tunnelde-plugin publish"
+  },
+  "devDependencies": {
+    "@dprint/formatter": "0.4.1",
+    "@dprint/ruff": "0.12.6",
+    "@dprint/stylua": "0.3.1",
+    "@dprint/toml": "0.11.3",
+    "@tunnelde/plugin-sdk": "https://github.com/TunneldeDev/Tunnelde-plugin-sdk/releases/download/v1.0.1/tunnelde-plugin-sdk-1.0.1.tgz",
+    "@wasm-fmt/clang-format": "23.1.6",
+    "@wasm-fmt/gofmt": "0.7.3",
+    "@wasm-fmt/mago_fmt": "1.44.0",
+    "@wasm-fmt/shfmt": "0.2.7",
+    "esbuild": "0.28.2",
+    "prettier": "3.10.2",
+    "prettier-plugin-sql": "0.20.0",
+    "prettier-plugin-svelte": "4.2.0"
+  },
+  "tunnelde": {
+    "files": [
+      "index.mjs",
+      "engines",
+      "licenses",
+      "README.md",
+      "LICENSE"
+    ]
+  }
+}
