@@ -73,6 +73,9 @@ async function collectLicenses(directory) {
   }
 }
 await collectLicenses(join(root, "node_modules"));
+await cp(join(root, "third-party"), join(root, "licenses"), {
+  recursive: true,
+});
 const manifest = JSON.parse(
   await readFile(join(root, "tunnelde-plugin.json"), "utf8"),
 );
