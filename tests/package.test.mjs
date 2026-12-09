@@ -48,12 +48,35 @@ test(
       });
       const waiting = new Map();
       let nextId = 0;
+      let settings = Object.fromEntries(
+        JSON.parse(
+          files.get("tunnelde-plugin.json").toString(),
+        ).configuration.fields.map((field) => [field.id, field.default]),
+      );
+      let configurationStatus = "ready";
+      const hostCalls = [];
+      let settingsAvailable = true;
       readline.createInterface({ input: child.stdout }).on("line", (line) => {
         let response;
         try {
           response = JSON.parse(line);
         } catch {
           assert.fail(`Non-protocol stdout: ${line}`);
+        }
+        if (response.method) {
+          hostCalls.push(response.method);
+          const result =
+            response.method === "api.describe"
+              ? {
+                  methods: settingsAvailable
+                    ? [{ name: "configuration.snapshot" }]
+                    : [],
+                }
+              : { status: configurationStatus, values: settings };
+          child.stdin.write(
+            JSON.stringify({ jsonrpc: "2.0", id: response.id, result }) + "\n",
+          );
+          return;
         }
         waiting.get(response.id)?.(response);
         waiting.delete(response.id);
@@ -105,7 +128,41 @@ test(
         input: { source: "let x=1", document: { name: "x.ts" } },
       });
       assert.equal(recovery.result.text, "let x = 1;\n");
-      assert.equal((await call("missing", {})).error.code, -32601);
+      settings = {
+        ...settings,
+        semi: false,
+        singleQuote: true,
+        arrowParens: "avoid",
+      };
+      const changed = await call("command.run", {
+        command: "format",
+        input: {
+          source: 'const hello=(name)=>{return "hi "+name;}',
+          document: { name: "x.js" },
+        },
+      });
+      assert.equal(
+        changed.result.text,
+        "const hello = name => {\n  return 'hi ' + name\n}\n",
+      );
+      assert.ok(hostCalls.includes("configuration.snapshot"));
+      configurationStatus = "incompatible";
+      const incompatible = await call("command.run", {
+        command: "format",
+        input: { source: "let x=1", document: { name: "x.ts" } },
+      });
+      assert.match(incompatible.error.message, /Review Prettier configuration/);
+      configurationStatus = "ready";
+      settingsAvailable = false;
+      await call("initialize", {});
+      const callsBeforeLegacy = hostCalls.length;
+      const legacy = await call("command.run", {
+        command: "format",
+        input: { source: "let x=1", document: { name: "x.js" } },
+      });
+      assert.equal(legacy.result.text, "let x = 1;\n");
+      assert.equal(hostCalls.length, callsBeforeLegacy);
+      assert.equal((await call("missing", {})).error.code, -32000);
       assert.equal((await call("shutdown", {})).result, null);
       assert.equal(stderr, "");
     } finally {
