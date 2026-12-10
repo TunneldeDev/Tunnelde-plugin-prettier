@@ -24,6 +24,10 @@ test(
         join(directory, "assets", `prettier-${entry.version}.zip`),
       );
       const files = inspectArchive(bytes);
+      const manifest = JSON.parse(files.get("tunnelde-plugin.json").toString());
+      const format = manifest.commands.find((command) => command.id === "format");
+      assert.deepEqual(format.keybindings, ["Alt+Shift+F"]);
+      assert.deepEqual(format.macKeybindings ?? format.keybindings, ["Alt+Shift+F"]);
       assert.ok(files.has("index.mjs"));
       assert.ok([...files.keys()].some((name) => name.startsWith("licenses/")));
       assert.ok(

@@ -4,7 +4,7 @@ Format code inside Tunnelde or paste code into the plugin's tool view. All forma
 
 ## Use
 
-Install **Prettier - Code Formatter** from the Tunnelde marketplace. Open a supported file and choose **Format document** in the editor toolbar, or find **Format code** with F1. The default shortcut is `Mod+Shift+F` (Command on macOS, Ctrl on Windows/Linux). Check Settings → Keyboard Shortcuts if a binding conflicts.
+Install **Prettier - Code Formatter** from the Tunnelde marketplace. Open a supported file and choose **Format document** in the editor toolbar, or find **Format code** with F1. The default shortcut is `Alt+Shift+F` (Option+Shift+F on macOS). Check Settings → Keyboard Shortcuts if a binding conflicts.
 
 The editor receives an undoable buffer edit. Save the document when ready. Invalid input returns an error and preserves the editor contents. Tunnelde limits each document to 128 KiB UTF-8 for formatter commands.
 
@@ -32,7 +32,7 @@ Requires Tunnelde 0.29.0-beta.2 or later and Node.js 22 or later. The archive co
 
 ## 中文
 
-在市场安装 **Prettier - Code Formatter** 后，打开支持的代码文件，点击编辑器的“格式化文档”，或按 F1 查找 **Format code**。默认快捷键为 `Mod+Shift+F`，macOS 使用 Command，Windows/Linux 使用 Ctrl。快捷键冲突可在设置中调整。
+在市场安装 **Prettier - Code Formatter** 后，打开支持的代码文件，点击编辑器的“格式化文档”，或按 F1 查找 **Format code**。默认快捷键为 `Alt+Shift+F`，macOS 使用 Option+Shift+F。快捷键冲突可在设置中调整。
 
 支持 JS、TS、Python、Lua、JSON，以及上表列出的 Web、配置和系统语言。也可在插件工具页选择语言并粘贴代码。所有引擎随包提供，格式化在本地完成。
 
