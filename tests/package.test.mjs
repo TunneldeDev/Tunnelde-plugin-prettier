@@ -25,6 +25,8 @@ test(
       );
       const files = inspectArchive(bytes);
       const manifest = JSON.parse(files.get("tunnelde-plugin.json").toString());
+      assert.equal(manifest.localization.locales["zh-CN"].configuration.groups.general.title, "通用");
+      assert.equal(Object.keys(manifest.localization.locales).length, 9);
       const format = manifest.commands.find((command) => command.id === "format");
       assert.deepEqual(format.keybindings, ["Alt+Shift+F"]);
       assert.deepEqual(format.macKeybindings ?? format.keybindings, ["Alt+Shift+F"]);

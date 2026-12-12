@@ -295,5 +295,928 @@
         "description": "Preferred line width for the bundled Ruff Python formatter."
       }
     ]
+  },
+  "localization": {
+    "version": 1,
+    "locales": {
+      "zh-CN": {
+        "configuration": {
+          "groups": {
+            "general": {
+              "title": "通用"
+            },
+            "web": {
+              "title": "JavaScript 与 Web"
+            },
+            "python": {
+              "title": "Python"
+            }
+          },
+          "fields": {
+            "printWidth": {
+              "title": "打印宽度",
+              "description": "Prettier、Lua、TOML 和 C 系列代码的首选行宽。"
+            },
+            "indentation": {
+              "title": "缩进方式",
+              "description": "遵循编辑器缩进，或改用空格或制表符。Python 和 Go 遵循各自语言的规范。",
+              "enumLabels": {
+                "editor": "遵循编辑器",
+                "spaces": "空格",
+                "tabs": "制表符"
+              }
+            },
+            "tabWidth": {
+              "title": "缩进宽度",
+              "description": "覆盖编辑器缩进时使用的宽度。"
+            },
+            "semi": {
+              "title": "分号",
+              "description": "在 JavaScript 和 TypeScript 中输出分号。"
+            },
+            "singleQuote": {
+              "title": "单引号",
+              "description": "语言允许时优先使用单引号。"
+            },
+            "jsxSingleQuote": {
+              "title": "JSX 单引号",
+              "description": "JSX 属性优先使用单引号。"
+            },
+            "bracketSpacing": {
+              "title": "括号内空格",
+              "description": "在对象字面量的大括号内添加空格。"
+            },
+            "bracketSameLine": {
+              "title": "结束括号同行",
+              "description": "多行 HTML 和 JSX 标签的结束括号保持在同一行。"
+            },
+            "trailingComma": {
+              "title": "尾逗号",
+              "description": "在所选语法支持的位置输出尾逗号。",
+              "enumLabels": {
+                "all": "所有支持的位置",
+                "es5": "ES5 支持的位置",
+                "none": "无"
+              }
+            },
+            "arrowParens": {
+              "title": "箭头函数参数括号",
+              "description": "为箭头函数的单个参数添加括号。",
+              "enumLabels": {
+                "always": "始终",
+                "avoid": "尽量省略"
+              }
+            },
+            "quoteProps": {
+              "title": "对象属性引号",
+              "description": "选择何时为对象属性名添加引号。",
+              "enumLabels": {
+                "as-needed": "按需",
+                "consistent": "保持一致",
+                "preserve": "保留"
+              }
+            },
+            "proseWrap": {
+              "title": "Markdown 段落换行",
+              "description": "控制 Markdown 段落的换行方式。",
+              "enumLabels": {
+                "preserve": "保留",
+                "always": "始终换行",
+                "never": "从不换行"
+              }
+            },
+            "htmlWhitespaceSensitivity": {
+              "title": "HTML 空白敏感度",
+              "description": "控制 HTML 和组件模板对空白的处理。",
+              "enumLabels": {
+                "css": "遵循 CSS",
+                "strict": "严格",
+                "ignore": "忽略"
+              }
+            },
+            "pythonLineWidth": {
+              "title": "Python 行宽",
+              "description": "内置 Ruff Python 格式化器的首选行宽。"
+            }
+          }
+        }
+      },
+      "zh-TW": {
+        "configuration": {
+          "groups": {
+            "general": {
+              "title": "一般"
+            },
+            "web": {
+              "title": "JavaScript 與 Web"
+            },
+            "python": {
+              "title": "Python"
+            }
+          },
+          "fields": {
+            "printWidth": {
+              "title": "列印寬度",
+              "description": "Prettier、Lua、TOML 和 C 系列程式碼的偏好行寬。"
+            },
+            "indentation": {
+              "title": "縮排方式",
+              "description": "遵循編輯器縮排，或改用空格或定位字元。Python 和 Go 遵循各自語言的慣例。",
+              "enumLabels": {
+                "editor": "遵循編輯器",
+                "spaces": "空格",
+                "tabs": "定位字元"
+              }
+            },
+            "tabWidth": {
+              "title": "縮排寬度",
+              "description": "覆寫編輯器縮排時使用的寬度。"
+            },
+            "semi": {
+              "title": "分號",
+              "description": "在 JavaScript 和 TypeScript 中輸出分號。"
+            },
+            "singleQuote": {
+              "title": "單引號",
+              "description": "語言允許時優先使用單引號。"
+            },
+            "jsxSingleQuote": {
+              "title": "JSX 單引號",
+              "description": "JSX 屬性優先使用單引號。"
+            },
+            "bracketSpacing": {
+              "title": "括號內空格",
+              "description": "在物件字面值的大括號內加入空格。"
+            },
+            "bracketSameLine": {
+              "title": "結束括號同行",
+              "description": "多行 HTML 和 JSX 標籤的結束括號保留在同一行。"
+            },
+            "trailingComma": {
+              "title": "尾逗號",
+              "description": "在所選語法支援的位置輸出尾逗號。",
+              "enumLabels": {
+                "all": "所有支援的位置",
+                "es5": "ES5 支援的位置",
+                "none": "無"
+              }
+            },
+            "arrowParens": {
+              "title": "箭頭函式參數括號",
+              "description": "為箭頭函式的單一參數加入括號。",
+              "enumLabels": {
+                "always": "一律",
+                "avoid": "盡量省略"
+              }
+            },
+            "quoteProps": {
+              "title": "物件屬性引號",
+              "description": "選擇何時為物件屬性名稱加入引號。",
+              "enumLabels": {
+                "as-needed": "視需要",
+                "consistent": "保持一致",
+                "preserve": "保留"
+              }
+            },
+            "proseWrap": {
+              "title": "Markdown 段落換行",
+              "description": "控制 Markdown 段落的換行方式。",
+              "enumLabels": {
+                "preserve": "保留",
+                "always": "一律換行",
+                "never": "永不換行"
+              }
+            },
+            "htmlWhitespaceSensitivity": {
+              "title": "HTML 空白敏感度",
+              "description": "控制 HTML 和元件範本對空白的處理。",
+              "enumLabels": {
+                "css": "遵循 CSS",
+                "strict": "嚴格",
+                "ignore": "忽略"
+              }
+            },
+            "pythonLineWidth": {
+              "title": "Python 行寬",
+              "description": "內建 Ruff Python 格式化器的偏好行寬。"
+            }
+          }
+        }
+      },
+      "ja-JP": {
+        "configuration": {
+          "groups": {
+            "general": {
+              "title": "全般"
+            },
+            "web": {
+              "title": "JavaScript と Web"
+            },
+            "python": {
+              "title": "Python"
+            }
+          },
+          "fields": {
+            "printWidth": {
+              "title": "行の幅",
+              "description": "Prettier、Lua、TOML、C 系言語の推奨行幅。"
+            },
+            "indentation": {
+              "title": "インデント方式",
+              "description": "エディターの設定、スペース、タブから選択します。Python と Go は各言語の規約に従います。",
+              "enumLabels": {
+                "editor": "エディターに従う",
+                "spaces": "スペース",
+                "tabs": "タブ"
+              }
+            },
+            "tabWidth": {
+              "title": "インデント幅",
+              "description": "エディターのインデントを上書きする場合の幅。"
+            },
+            "semi": {
+              "title": "セミコロン",
+              "description": "JavaScript と TypeScript にセミコロンを付けます。"
+            },
+            "singleQuote": {
+              "title": "シングルクォート",
+              "description": "言語で使用できる場合はシングルクォートを優先します。"
+            },
+            "jsxSingleQuote": {
+              "title": "JSX のシングルクォート",
+              "description": "JSX 属性でシングルクォートを優先します。"
+            },
+            "bracketSpacing": {
+              "title": "括弧内の空白",
+              "description": "オブジェクトリテラルの波括弧内に空白を入れます。"
+            },
+            "bracketSameLine": {
+              "title": "閉じ括弧を同じ行に配置",
+              "description": "複数行の HTML と JSX タグの閉じ括弧を同じ行に配置します。"
+            },
+            "trailingComma": {
+              "title": "末尾のカンマ",
+              "description": "選択した構文で対応している箇所に末尾のカンマを付けます。",
+              "enumLabels": {
+                "all": "対応するすべての箇所",
+                "es5": "ES5 対応箇所",
+                "none": "なし"
+              }
+            },
+            "arrowParens": {
+              "title": "アロー関数の括弧",
+              "description": "アロー関数の単一引数を括弧で囲みます。",
+              "enumLabels": {
+                "always": "常に付ける",
+                "avoid": "可能なら省略"
+              }
+            },
+            "quoteProps": {
+              "title": "プロパティ名の引用符",
+              "description": "オブジェクトのプロパティ名を引用符で囲む条件を選択します。",
+              "enumLabels": {
+                "as-needed": "必要な場合のみ",
+                "consistent": "一貫させる",
+                "preserve": "保持"
+              }
+            },
+            "proseWrap": {
+              "title": "Markdown の文章の折り返し",
+              "description": "Markdown の文章の折り返し方法を指定します。",
+              "enumLabels": {
+                "preserve": "保持",
+                "always": "常に折り返す",
+                "never": "折り返さない"
+              }
+            },
+            "htmlWhitespaceSensitivity": {
+              "title": "HTML の空白の扱い",
+              "description": "HTML とコンポーネントテンプレートで空白をどう扱うかを指定します。",
+              "enumLabels": {
+                "css": "CSS に従う",
+                "strict": "厳密",
+                "ignore": "無視"
+              }
+            },
+            "pythonLineWidth": {
+              "title": "Python の行幅",
+              "description": "内蔵の Ruff Python フォーマッターの推奨行幅。"
+            }
+          }
+        }
+      },
+      "ko-KR": {
+        "configuration": {
+          "groups": {
+            "general": {
+              "title": "일반"
+            },
+            "web": {
+              "title": "JavaScript 및 웹"
+            },
+            "python": {
+              "title": "Python"
+            }
+          },
+          "fields": {
+            "printWidth": {
+              "title": "줄 너비",
+              "description": "Prettier, Lua, TOML 및 C 계열 코드의 기본 줄 너비입니다."
+            },
+            "indentation": {
+              "title": "들여쓰기 방식",
+              "description": "편집기 설정을 따르거나 공백 또는 탭으로 재정의합니다. Python과 Go는 각 언어의 규칙을 따릅니다.",
+              "enumLabels": {
+                "editor": "편집기 설정",
+                "spaces": "공백",
+                "tabs": "탭"
+              }
+            },
+            "tabWidth": {
+              "title": "들여쓰기 너비",
+              "description": "편집기 들여쓰기를 재정의할 때 사용할 너비입니다."
+            },
+            "semi": {
+              "title": "세미콜론",
+              "description": "JavaScript 및 TypeScript에 세미콜론을 추가합니다."
+            },
+            "singleQuote": {
+              "title": "작은따옴표",
+              "description": "언어에서 허용하는 경우 작은따옴표를 우선 사용합니다."
+            },
+            "jsxSingleQuote": {
+              "title": "JSX 작은따옴표",
+              "description": "JSX 속성에 작은따옴표를 우선 사용합니다."
+            },
+            "bracketSpacing": {
+              "title": "괄호 안 공백",
+              "description": "객체 리터럴의 중괄호 안에 공백을 추가합니다."
+            },
+            "bracketSameLine": {
+              "title": "닫는 괄호를 같은 줄에 배치",
+              "description": "여러 줄 HTML 및 JSX 태그의 닫는 괄호를 같은 줄에 배치합니다."
+            },
+            "trailingComma": {
+              "title": "후행 쉼표",
+              "description": "선택한 구문이 지원하는 위치에 후행 쉼표를 추가합니다.",
+              "enumLabels": {
+                "all": "지원되는 모든 위치",
+                "es5": "ES5 지원 위치",
+                "none": "없음"
+              }
+            },
+            "arrowParens": {
+              "title": "화살표 함수 괄호",
+              "description": "화살표 함수의 단일 매개변수를 괄호로 감쌉니다.",
+              "enumLabels": {
+                "always": "항상",
+                "avoid": "가능하면 생략"
+              }
+            },
+            "quoteProps": {
+              "title": "객체 속성 따옴표",
+              "description": "객체 속성 이름에 따옴표를 붙일 조건을 선택합니다.",
+              "enumLabels": {
+                "as-needed": "필요할 때",
+                "consistent": "일관되게",
+                "preserve": "유지"
+              }
+            },
+            "proseWrap": {
+              "title": "Markdown 문단 줄바꿈",
+              "description": "Markdown 문단의 줄바꿈 방식을 설정합니다.",
+              "enumLabels": {
+                "preserve": "유지",
+                "always": "항상 줄바꿈",
+                "never": "줄바꿈 안 함"
+              }
+            },
+            "htmlWhitespaceSensitivity": {
+              "title": "HTML 공백 민감도",
+              "description": "HTML 및 컴포넌트 템플릿에서 공백을 처리하는 방식을 설정합니다.",
+              "enumLabels": {
+                "css": "CSS 기준",
+                "strict": "엄격",
+                "ignore": "무시"
+              }
+            },
+            "pythonLineWidth": {
+              "title": "Python 줄 너비",
+              "description": "내장 Ruff Python 포매터의 기본 줄 너비입니다."
+            }
+          }
+        }
+      },
+      "de-DE": {
+        "configuration": {
+          "groups": {
+            "general": {
+              "title": "Allgemein"
+            },
+            "web": {
+              "title": "JavaScript und Web"
+            },
+            "python": {
+              "title": "Python"
+            }
+          },
+          "fields": {
+            "printWidth": {
+              "title": "Zeilenbreite",
+              "description": "Bevorzugte Zeilenbreite für Prettier, Lua, TOML und C-ähnliche Sprachen."
+            },
+            "indentation": {
+              "title": "Einrückung",
+              "description": "Einrückung des Editors verwenden oder mit Leerzeichen oder Tabulatoren überschreiben. Python und Go folgen ihren Sprachkonventionen.",
+              "enumLabels": {
+                "editor": "Editor folgen",
+                "spaces": "Leerzeichen",
+                "tabs": "Tabulatoren"
+              }
+            },
+            "tabWidth": {
+              "title": "Einrückungsbreite",
+              "description": "Breite beim Überschreiben der Editor-Einrückung."
+            },
+            "semi": {
+              "title": "Semikolons",
+              "description": "Semikolons in JavaScript und TypeScript ausgeben."
+            },
+            "singleQuote": {
+              "title": "Einfache Anführungszeichen",
+              "description": "Einfache Anführungszeichen bevorzugen, soweit die Sprache dies erlaubt."
+            },
+            "jsxSingleQuote": {
+              "title": "Einfache Anführungszeichen in JSX",
+              "description": "Einfache Anführungszeichen für JSX-Attribute bevorzugen."
+            },
+            "bracketSpacing": {
+              "title": "Leerzeichen in Klammern",
+              "description": "Leerzeichen innerhalb der geschweiften Klammern von Objektliteralen einfügen."
+            },
+            "bracketSameLine": {
+              "title": "Schließende Klammer in derselben Zeile",
+              "description": "Die schließende Klammer mehrzeiliger HTML- und JSX-Tags in derselben Zeile belassen."
+            },
+            "trailingComma": {
+              "title": "Abschließende Kommas",
+              "description": "Abschließende Kommas ausgeben, wo die gewählte Syntax sie unterstützt.",
+              "enumLabels": {
+                "all": "Alle unterstützten Stellen",
+                "es5": "ES5-kompatibel",
+                "none": "Keine"
+              }
+            },
+            "arrowParens": {
+              "title": "Klammern bei Pfeilfunktionen",
+              "description": "Einen einzelnen Parameter einer Pfeilfunktion in Klammern setzen.",
+              "enumLabels": {
+                "always": "Immer",
+                "avoid": "Möglichst vermeiden"
+              }
+            },
+            "quoteProps": {
+              "title": "Anführungszeichen für Objekteigenschaften",
+              "description": "Festlegen, wann Namen von Objekteigenschaften in Anführungszeichen stehen.",
+              "enumLabels": {
+                "as-needed": "Nach Bedarf",
+                "consistent": "Einheitlich",
+                "preserve": "Beibehalten"
+              }
+            },
+            "proseWrap": {
+              "title": "Markdown-Zeilenumbruch",
+              "description": "Den Zeilenumbruch von Markdown-Fließtext festlegen.",
+              "enumLabels": {
+                "preserve": "Beibehalten",
+                "always": "Immer umbrechen",
+                "never": "Nie umbrechen"
+              }
+            },
+            "htmlWhitespaceSensitivity": {
+              "title": "HTML-Leerzeichenbehandlung",
+              "description": "Die Behandlung von Leerzeichen in HTML und Komponentenvorlagen festlegen.",
+              "enumLabels": {
+                "css": "Nach CSS",
+                "strict": "Streng",
+                "ignore": "Ignorieren"
+              }
+            },
+            "pythonLineWidth": {
+              "title": "Python-Zeilenbreite",
+              "description": "Bevorzugte Zeilenbreite für den integrierten Python-Formatierer Ruff."
+            }
+          }
+        }
+      },
+      "fr-FR": {
+        "configuration": {
+          "groups": {
+            "general": {
+              "title": "Général"
+            },
+            "web": {
+              "title": "JavaScript et Web"
+            },
+            "python": {
+              "title": "Python"
+            }
+          },
+          "fields": {
+            "printWidth": {
+              "title": "Largeur de ligne",
+              "description": "Largeur de ligne souhaitée pour Prettier, Lua, TOML et les langages de la famille C."
+            },
+            "indentation": {
+              "title": "Indentation",
+              "description": "Utiliser le réglage de l’éditeur ou le remplacer par des espaces ou des tabulations. Python et Go suivent leurs conventions.",
+              "enumLabels": {
+                "editor": "Suivre l’éditeur",
+                "spaces": "Espaces",
+                "tabs": "Tabulations"
+              }
+            },
+            "tabWidth": {
+              "title": "Largeur d’indentation",
+              "description": "Largeur utilisée pour remplacer l’indentation de l’éditeur."
+            },
+            "semi": {
+              "title": "Points-virgules",
+              "description": "Ajouter des points-virgules en JavaScript et TypeScript."
+            },
+            "singleQuote": {
+              "title": "Guillemets simples",
+              "description": "Préférer les guillemets simples lorsque le langage le permet."
+            },
+            "jsxSingleQuote": {
+              "title": "Guillemets simples JSX",
+              "description": "Préférer les guillemets simples dans les attributs JSX."
+            },
+            "bracketSpacing": {
+              "title": "Espaces dans les accolades",
+              "description": "Ajouter des espaces à l’intérieur des accolades des objets littéraux."
+            },
+            "bracketSameLine": {
+              "title": "Chevrons sur la même ligne",
+              "description": "Garder le chevron fermant des balises HTML et JSX multilignes sur la même ligne."
+            },
+            "trailingComma": {
+              "title": "Virgules finales",
+              "description": "Ajouter des virgules finales aux emplacements pris en charge par la syntaxe choisie.",
+              "enumLabels": {
+                "all": "Tous les emplacements pris en charge",
+                "es5": "Compatibles ES5",
+                "none": "Aucune"
+              }
+            },
+            "arrowParens": {
+              "title": "Parenthèses des fonctions fléchées",
+              "description": "Entourer de parenthèses l’unique paramètre d’une fonction fléchée.",
+              "enumLabels": {
+                "always": "Toujours",
+                "avoid": "Éviter si possible"
+              }
+            },
+            "quoteProps": {
+              "title": "Guillemets des propriétés",
+              "description": "Choisir quand mettre les noms de propriétés d’objet entre guillemets.",
+              "enumLabels": {
+                "as-needed": "Si nécessaire",
+                "consistent": "Cohérents",
+                "preserve": "Conserver"
+              }
+            },
+            "proseWrap": {
+              "title": "Retour à la ligne Markdown",
+              "description": "Contrôler les retours à la ligne du texte Markdown.",
+              "enumLabels": {
+                "preserve": "Conserver",
+                "always": "Toujours renvoyer à la ligne",
+                "never": "Jamais"
+              }
+            },
+            "htmlWhitespaceSensitivity": {
+              "title": "Sensibilité aux espaces HTML",
+              "description": "Contrôler le traitement des espaces dans HTML et les modèles de composants.",
+              "enumLabels": {
+                "css": "Selon CSS",
+                "strict": "Stricte",
+                "ignore": "Ignorer"
+              }
+            },
+            "pythonLineWidth": {
+              "title": "Largeur de ligne Python",
+              "description": "Largeur de ligne souhaitée pour le formateur Python Ruff intégré."
+            }
+          }
+        }
+      },
+      "es-ES": {
+        "configuration": {
+          "groups": {
+            "general": {
+              "title": "General"
+            },
+            "web": {
+              "title": "JavaScript y web"
+            },
+            "python": {
+              "title": "Python"
+            }
+          },
+          "fields": {
+            "printWidth": {
+              "title": "Ancho de línea",
+              "description": "Ancho de línea preferido para Prettier, Lua, TOML y los lenguajes de la familia C."
+            },
+            "indentation": {
+              "title": "Sangría",
+              "description": "Usar la sangría del editor o sustituirla por espacios o tabulaciones. Python y Go siguen sus convenciones.",
+              "enumLabels": {
+                "editor": "Seguir al editor",
+                "spaces": "Espacios",
+                "tabs": "Tabulaciones"
+              }
+            },
+            "tabWidth": {
+              "title": "Ancho de sangría",
+              "description": "Ancho usado al sustituir la sangría del editor."
+            },
+            "semi": {
+              "title": "Puntos y coma",
+              "description": "Añadir puntos y coma en JavaScript y TypeScript."
+            },
+            "singleQuote": {
+              "title": "Comillas simples",
+              "description": "Preferir comillas simples cuando el lenguaje lo permita."
+            },
+            "jsxSingleQuote": {
+              "title": "Comillas simples en JSX",
+              "description": "Preferir comillas simples en los atributos JSX."
+            },
+            "bracketSpacing": {
+              "title": "Espacios entre llaves",
+              "description": "Añadir espacios dentro de las llaves de los objetos literales."
+            },
+            "bracketSameLine": {
+              "title": "Cierre en la misma línea",
+              "description": "Mantener el cierre de las etiquetas HTML y JSX multilínea en la misma línea."
+            },
+            "trailingComma": {
+              "title": "Comas finales",
+              "description": "Añadir comas finales donde la sintaxis seleccionada lo permita.",
+              "enumLabels": {
+                "all": "Todas las posiciones compatibles",
+                "es5": "Compatibles con ES5",
+                "none": "Ninguna"
+              }
+            },
+            "arrowParens": {
+              "title": "Paréntesis de funciones flecha",
+              "description": "Rodear con paréntesis el único parámetro de una función flecha.",
+              "enumLabels": {
+                "always": "Siempre",
+                "avoid": "Evitar si es posible"
+              }
+            },
+            "quoteProps": {
+              "title": "Comillas en propiedades",
+              "description": "Elegir cuándo entrecomillar los nombres de las propiedades de objetos.",
+              "enumLabels": {
+                "as-needed": "Si es necesario",
+                "consistent": "Coherentes",
+                "preserve": "Conservar"
+              }
+            },
+            "proseWrap": {
+              "title": "Ajuste de texto Markdown",
+              "description": "Controlar los saltos de línea del texto Markdown.",
+              "enumLabels": {
+                "preserve": "Conservar",
+                "always": "Ajustar siempre",
+                "never": "Nunca"
+              }
+            },
+            "htmlWhitespaceSensitivity": {
+              "title": "Sensibilidad a espacios HTML",
+              "description": "Controlar el tratamiento de espacios en HTML y plantillas de componentes.",
+              "enumLabels": {
+                "css": "Según CSS",
+                "strict": "Estricta",
+                "ignore": "Ignorar"
+              }
+            },
+            "pythonLineWidth": {
+              "title": "Ancho de línea de Python",
+              "description": "Ancho de línea preferido para el formateador Python Ruff incluido."
+            }
+          }
+        }
+      },
+      "pt-BR": {
+        "configuration": {
+          "groups": {
+            "general": {
+              "title": "Geral"
+            },
+            "web": {
+              "title": "JavaScript e web"
+            },
+            "python": {
+              "title": "Python"
+            }
+          },
+          "fields": {
+            "printWidth": {
+              "title": "Largura da linha",
+              "description": "Largura de linha preferida para Prettier, Lua, TOML e linguagens da família C."
+            },
+            "indentation": {
+              "title": "Recuo",
+              "description": "Usar o recuo do editor ou substituí-lo por espaços ou tabulações. Python e Go seguem suas convenções.",
+              "enumLabels": {
+                "editor": "Seguir o editor",
+                "spaces": "Espaços",
+                "tabs": "Tabulações"
+              }
+            },
+            "tabWidth": {
+              "title": "Largura do recuo",
+              "description": "Largura usada ao substituir o recuo do editor."
+            },
+            "semi": {
+              "title": "Pontos e vírgulas",
+              "description": "Adicionar pontos e vírgulas em JavaScript e TypeScript."
+            },
+            "singleQuote": {
+              "title": "Aspas simples",
+              "description": "Preferir aspas simples quando a linguagem permitir."
+            },
+            "jsxSingleQuote": {
+              "title": "Aspas simples em JSX",
+              "description": "Preferir aspas simples nos atributos JSX."
+            },
+            "bracketSpacing": {
+              "title": "Espaços entre chaves",
+              "description": "Adicionar espaços dentro das chaves de objetos literais."
+            },
+            "bracketSameLine": {
+              "title": "Fechamento na mesma linha",
+              "description": "Manter o fechamento de tags HTML e JSX de várias linhas na mesma linha."
+            },
+            "trailingComma": {
+              "title": "Vírgulas finais",
+              "description": "Adicionar vírgulas finais onde a sintaxe selecionada permitir.",
+              "enumLabels": {
+                "all": "Todas as posições compatíveis",
+                "es5": "Compatíveis com ES5",
+                "none": "Nenhuma"
+              }
+            },
+            "arrowParens": {
+              "title": "Parênteses em funções de seta",
+              "description": "Colocar entre parênteses o único parâmetro de uma função de seta.",
+              "enumLabels": {
+                "always": "Sempre",
+                "avoid": "Evitar se possível"
+              }
+            },
+            "quoteProps": {
+              "title": "Aspas nas propriedades",
+              "description": "Escolher quando colocar os nomes de propriedades de objetos entre aspas.",
+              "enumLabels": {
+                "as-needed": "Quando necessário",
+                "consistent": "Consistentes",
+                "preserve": "Preservar"
+              }
+            },
+            "proseWrap": {
+              "title": "Quebra de texto Markdown",
+              "description": "Controlar as quebras de linha do texto Markdown.",
+              "enumLabels": {
+                "preserve": "Preservar",
+                "always": "Sempre quebrar",
+                "never": "Nunca"
+              }
+            },
+            "htmlWhitespaceSensitivity": {
+              "title": "Sensibilidade a espaços HTML",
+              "description": "Controlar o tratamento de espaços em HTML e modelos de componentes.",
+              "enumLabels": {
+                "css": "Conforme o CSS",
+                "strict": "Estrita",
+                "ignore": "Ignorar"
+              }
+            },
+            "pythonLineWidth": {
+              "title": "Largura da linha Python",
+              "description": "Largura de linha preferida para o formatador Python Ruff incluído."
+            }
+          }
+        }
+      },
+      "ru-RU": {
+        "configuration": {
+          "groups": {
+            "general": {
+              "title": "Общие"
+            },
+            "web": {
+              "title": "JavaScript и веб"
+            },
+            "python": {
+              "title": "Python"
+            }
+          },
+          "fields": {
+            "printWidth": {
+              "title": "Длина строки",
+              "description": "Предпочтительная длина строки для Prettier, Lua, TOML и языков семейства C."
+            },
+            "indentation": {
+              "title": "Отступы",
+              "description": "Использовать настройки редактора либо пробелы или табуляцию. Python и Go следуют правилам своих языков.",
+              "enumLabels": {
+                "editor": "Как в редакторе",
+                "spaces": "Пробелы",
+                "tabs": "Табуляция"
+              }
+            },
+            "tabWidth": {
+              "title": "Ширина отступа",
+              "description": "Ширина при переопределении отступов редактора."
+            },
+            "semi": {
+              "title": "Точки с запятой",
+              "description": "Добавлять точки с запятой в JavaScript и TypeScript."
+            },
+            "singleQuote": {
+              "title": "Одинарные кавычки",
+              "description": "Предпочитать одинарные кавычки, если язык это допускает."
+            },
+            "jsxSingleQuote": {
+              "title": "Одинарные кавычки в JSX",
+              "description": "Предпочитать одинарные кавычки в атрибутах JSX."
+            },
+            "bracketSpacing": {
+              "title": "Пробелы в скобках",
+              "description": "Добавлять пробелы внутри фигурных скобок объектных литералов."
+            },
+            "bracketSameLine": {
+              "title": "Закрывающая скобка на той же строке",
+              "description": "Оставлять закрывающую скобку многострочных тегов HTML и JSX на той же строке."
+            },
+            "trailingComma": {
+              "title": "Завершающие запятые",
+              "description": "Добавлять завершающие запятые там, где это допускает выбранный синтаксис.",
+              "enumLabels": {
+                "all": "Все допустимые позиции",
+                "es5": "Совместимые с ES5",
+                "none": "Нет"
+              }
+            },
+            "arrowParens": {
+              "title": "Скобки стрелочных функций",
+              "description": "Заключать единственный параметр стрелочной функции в скобки.",
+              "enumLabels": {
+                "always": "Всегда",
+                "avoid": "По возможности без скобок"
+              }
+            },
+            "quoteProps": {
+              "title": "Кавычки имён свойств",
+              "description": "Выбирать, когда заключать имена свойств объектов в кавычки.",
+              "enumLabels": {
+                "as-needed": "По необходимости",
+                "consistent": "Единообразно",
+                "preserve": "Сохранить"
+              }
+            },
+            "proseWrap": {
+              "title": "Перенос текста Markdown",
+              "description": "Управлять переносами строк в тексте Markdown.",
+              "enumLabels": {
+                "preserve": "Сохранить",
+                "always": "Всегда переносить",
+                "never": "Никогда"
+              }
+            },
+            "htmlWhitespaceSensitivity": {
+              "title": "Обработка пробелов HTML",
+              "description": "Управлять обработкой пробелов в HTML и шаблонах компонентов.",
+              "enumLabels": {
+                "css": "Согласно CSS",
+                "strict": "Строго",
+                "ignore": "Игнорировать"
+              }
+            },
+            "pythonLineWidth": {
+              "title": "Длина строки Python",
+              "description": "Предпочтительная длина строки для встроенного форматировщика Python Ruff."
+            }
+          }
+        }
+      }
+    }
   }
 }
